@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+dist
+data
+*.db
+*.sqlite*
+.env*
+.dev.vars*
+*.pem
+*.key
+.npmrc
+*.log
+coverage

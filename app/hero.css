@@ -1,0 +1,95 @@
+/* Mode and hero selectors */
+.rule-cards{grid-template-columns:.94fr .94fr .94fr 1.1fr 1.27fr;gap:6px}
+.rule-cards .rule-hero{--tint:#92ffc4;--fill:#21c599}
+.training .rule-cards{margin-inline:-8px;gap:4px}
+.training .rule-cards button{font-size:clamp(11px,3.2vw,13px)}
+.training .rule-caption{min-height:0}
+.guide-mode{justify-content:stretch;gap:3px}
+.guide-mode button{min-width:0;flex:1;padding:5px 1px;font-size:clamp(11px,3.1vw,15px);white-space:nowrap}
+.guide-mode button:nth-last-child(2){flex:1.2}
+.guide-mode button:last-child{flex:1.42}
+.hero-switch,.hero-option{background:linear-gradient(140deg,#415e93,#243453 85%);color:#fff4d9;border:2px solid #0d1628;border-radius:14px;box-shadow:inset 0 2px #a7c4f4a8,0 3px #101528;display:flex;text-align:left;justify-content:flex-start;align-items:center;gap:10px;width:100%;padding:6px 12px;min-width:0}
+.hero-switch{margin:10px 0 14px}
+.hero-switch:not(:disabled):hover,.hero-option:not(:disabled):hover{scale:1.012}
+.hero-switch .face,.hero-option .face{flex:none;width:53px;height:53px;filter:drop-shadow(0 2px 0 #131d39)}
+.hero-switch>span,.hero-option>span,.hero-action span{display:flex;flex-direction:column;min-width:0;flex:1}
+.hero-switch b,.hero-option b{color:#8bffcd;font-weight:1000;font-size:18px}
+.hero-switch small,.hero-option small{font-size:14px;line-height:1.35}
+.hero-switch strong{display:flex;align-items:center;background:#ffda48;color:#17203a;padding:6px 2px 6px 9px;border-radius:9px;white-space:nowrap;font-size:14px}
+.hero-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto;padding:17px 17px 23px;gap:11px}
+.hero-list p{font-size:14px;margin:auto 10px;color:#855834}
+.hero-option{min-height:93px;padding:7px;gap:7px}
+.hero-option>.lucide{width:18px;color:#fff}
+.hero-option[aria-pressed=true]{background:linear-gradient(145deg,#fff69c,#ffbd29);color:#171d3d}
+.hero-option[aria-pressed=true] b,.hero-option[aria-pressed=true]>.lucide{color:inherit}
+.hero-option .face{height:67px;width:67px}
+.lobby-box:has(.hero-switch) .spot,.lobby-box:has(.hero-switch) .empty{min-height:clamp(90px,11.6dvh,115px)}
+.lobby-box:has(.hero-switch) .spot>.face{height:clamp(46px,7.4dvh,75px)}
+.lobby-box .hero-switch{padding-block:4px;margin:10px 0 5px}
+.lobby-box .hero-switch .face{width:46px;height:46px}
+.lobby-box .hero-switch span{flex-direction:row;align-items:center;gap:12px}
+.hero-action{position:absolute;bottom:3%;right:calc(50% + clamp(54px,9cqw,125px));padding:7px 13px;gap:7px;min-width:123px;max-width:calc(49% - 60px);color:#191730;background:linear-gradient(#fff692,#ffb216);border:3px solid #12132b;border-radius:15px;box-shadow:0 4px #9b4917,0 7px #101427,inset 0 3px #fffc;z-index:4;text-align:left;transform:rotate(-3deg)}
+.hero-action.trick{background:linear-gradient(#f4d8ff,#b181ff);box-shadow:0 4px #733c98,0 7px #101427,inset 0 3px #fffc}
+.hero-action.armed{background:linear-gradient(#afffe9,#3be0b5);box-shadow:0 4px #1b876b,0 7px #101427,inset 0 3px #fffc}
+.hero-action.armed:disabled{filter:none}
+.hero-action b{font-size:clamp(16px,2cqw,21px);line-height:1.2;font-weight:1000}
+.hero-action small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+.hero-action>.lucide{width:29px;height:29px}
+.skill-inner{padding:16px 18px 21px;overflow:auto;text-align:center}
+.skill-summary,.skill-timer,.disarm-list,.disarm-list span{display:flex;justify-content:center;align-items:center;gap:6px}
+.skill-summary{justify-content:space-between;gap:3px;color:#142951}
+.skill-timer{background:#172342;color:#ffdd55;border-radius:12px;padding:4px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.skill-inner p{margin-top:12px;text-align:left;font-size:15px}
+.skill-inner>small{display:block;color:#86531c}
+.decoys{display:grid;grid-template-columns:repeat(auto-fit,minmax(77px,1fr));gap:8px}
+.decoys,.disarm-list{margin:15px 0;flex-wrap:wrap;gap:9px}
+.decoys button,.disarm-list button{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:115px;min-height:82px;font-size:14px;border:2px solid #0e1128;border-radius:12px;padding:5px 3px;box-shadow:0 3px #15152e,inset 0 2px #fffc;background:linear-gradient(145deg,var(--shine),var(--base))}
+.decoys button svg{height:48px;width:48px}
+.disarm-list button{background:linear-gradient(#435b89,#1a2442);color:#fff;padding:8px;flex:1;min-width:80px}
+.disarm-list b{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.disarm-list .face{width:63px;height:63px}
+.disarm-list span{color:#ffdc53}
+.disarm-list button[aria-pressed=true],.decoys button[aria-pressed=true]{outline:3px solid #04b880}
+.cancel-talent{padding:6px 12px;border-radius:8px;background:#ffd6b2;color:#a42715;border:2px solid #b64730;margin-bottom:9px}
+.faces:has(button:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.faces:has(button:nth-child(7)) button{aspect-ratio:.82}
+.faces:has(button:nth-child(7)) button .face{height:calc(100% - 20px)}
+@media(max-width:660px){
+ .hero-list{grid-template-columns:minmax(0,1fr);padding:11px 11px 16px;gap:8px}
+ .hero-option{min-height:66px}
+ .hero-option .face{height:50px;width:50px}
+ .hero-option b,.hero-switch b{font-size:16px}
+ .hero-option small,.hero-switch small{font-size:13px}
+ .hero-switch{gap:6px;padding:6px}
+ .hero-switch .face{width:40px;height:40px}
+ .hero-switch strong{font-size:12px}
+ .lobby-box .hero-switch span{flex-direction:column;align-items:flex-start;gap:0}
+ .rule-cards{gap:4px}
+ .lobby-box .rule-cards button{font-size:clamp(11px,3.12vw,14px)}
+ .hero-action{min-width:94px;bottom:3%;padding:5px;gap:5px;border-width:2px;border-radius:11px}
+ .hero-action>.lucide{width:19px;height:19px}
+ .hero-action small{font-size:11px}
+ .decoys{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .decoys button{min-height:62px;font-size:12px;line-height:1.2}
+ .decoys button svg{height:36px;width:36px}
+ .skill-inner{padding:14px 10px}.skill-summary{font-size:14px}
+ .skill-inner p{font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .hero-action{bottom:2%;padding:3px 7px;min-width:95px;border-width:2px}
+ .hero-action b{font-size:15px}.hero-action small{font-size:11px}
+ .hero-action>.lucide{width:17px;height:17px}
+}
+
+/* Select the hero for the upcoming game without altering the last podium. */
+.leaderboard .hero-switch{margin:12px 0 0;padding:5px 9px;gap:8px}
+.leaderboard .hero-switch .face{width:44px;height:44px}
+.leaderboard .hero-switch small{font-size:13px}
+.leaderboard .hero-switch b{font-size:16px}
+.leaderboard .hero-switch~.replay{padding-top:12px;min-height:0}
+@media(max-width:570px),(max-height:640px){
+ .leaderboard .hero-switch{padding:4px 6px;gap:5px;margin-top:9px}
+ .leaderboard .hero-switch .face{width:36px;height:36px}
+ .leaderboard .hero-switch b{font-size:15px}
+ .leaderboard .hero-switch small{font-size:12px}
+}

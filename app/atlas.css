@@ -1,0 +1,73 @@
+/* The guide shares the game dialog and its four suit controls. */
+.guidetabs.atlas-sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:none}
+.atlas-sections button{gap:.42em;min-width:0;white-space:nowrap}
+.atlas-sections button svg{height:1.18em;width:1.18em}
+.atlas-sections .on svg{color:#ffdb46}
+.atlas-sections~.manual .guide-mode,.atlas-decks{display:flex;align-items:stretch;gap:6px;flex:none}
+.atlas-sections~.manual .guide-mode{margin:0 0 10px;flex-wrap:wrap}
+.atlas-sections~.manual .guide-mode button,.atlas-decks button{flex:1 1 auto;font-size:15px;white-space:nowrap;padding:6px;border:2px solid #d8b784;border-radius:10px;background:#fffae9;color:#60442e}
+.atlas-sections~.manual .guide-mode button[aria-pressed=true],.atlas-decks button[aria-pressed=true]{color:var(--ink);background:#ffda55;border-color:var(--ink);box-shadow:0 2px var(--ink),inset 0 2px #fff6}
+.atlas-link{display:flex;gap:.4em;margin:10px auto 6px;color:#165399;text-decoration:underline;text-underline-offset:.22em}
+.atlas-decks{margin:2px 18px 12px}
+.wide .atlas-decks+.tabs{margin:2px 18px 10px;flex:none}
+.atlas-decks+.tabs button{min-width:0;flex:1;padding-inline:3px;white-space:nowrap}
+.atlas-cards{padding-top:0}
+.atlas-cards .price{white-space:nowrap}
+.atlas-sections button:focus-visible,.atlas-sections~* button:focus-visible{outline-color:#0c78bf;outline-offset:0}
+.atlas-heroes{padding:6px 18px 18px}
+.atlas-roster{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;padding:2px 0 5px}
+.atlas-roster button{min-width:0;display:flex;flex-direction:column;gap:2px;padding:5px 2px;font-size:16px;color:#483122;background:#efddb7;border:2px solid #d7b77f;border-radius:13px;white-space:nowrap}
+.atlas-roster button[aria-pressed=true]{background:linear-gradient(#ffeb78,#ffc42e);color:var(--ink);border-color:var(--ink);box-shadow:0 3px var(--ink),inset 0 2px #fff9;translate:0 -3px}
+.atlas-roster .face{width:92%;height:auto;aspect-ratio:1;filter:drop-shadow(0 2px #5e3a2050)}
+.atlas-profile{border:var(--line);box-shadow:0 3px var(--ink);border-radius:18px;background:#fffcf0;overflow:hidden;margin:10px 0 14px}
+.atlas-poster{position:relative;isolation:isolate;display:flex;align-items:center;color:#fff;gap:22px;padding:10px 18px;background:linear-gradient(119deg,#0485cb,#243877 58%,#1a2556);border-bottom:var(--line)}
+.atlas-poster:before,.atlas-poster:after{content:"";position:absolute;inset:0;z-index:-1}
+.atlas-poster:before{background:repeating-conic-gradient(from 9deg at 17% 55%,#9efcff47 0 11deg,transparent 11deg 25deg);mask-image:linear-gradient(90deg,#000,transparent 67%)}
+.atlas-poster:after{background:radial-gradient(#111a49 22%,transparent 27%) 0 0/7px 7px;mask-image:linear-gradient(-55deg,#000,transparent 31%)}
+.atlas-poster>.face{width:clamp(116px,27%,165px);height:auto;aspect-ratio:1;flex:none;rotate:-4deg;filter:drop-shadow(0 4px #0e1634) drop-shadow(0 8px 6px #162c6359);animation:atlas-enter .2s ease-out}
+@keyframes atlas-enter{from{scale:.86;rotate:-9deg}to{scale:1;rotate:-4deg}}
+.atlas-name,.atlas-name span,.atlas-move{display:flex;align-items:center;gap:12px}
+.atlas-name h3{font-size:clamp(24px,4.5vw,32px);color:#ffde48;letter-spacing:.04em;text-shadow:0 .08em 0 var(--ink);font-weight:1000}
+.atlas-name span{font-size:15px;gap:6px}
+.atlas-name svg{width:1.14em;height:1.14em;color:#ff777c;filter:drop-shadow(0 2px #152151)}
+.atlas-move{margin:8px 0 5px}
+.atlas-move b{font-size:20px}
+.atlas-move span{color:#12254e;background:#88f9e1;padding:2px 7px;border-radius:6px;font-size:14px}
+.atlas-poster p{font-size:17px;line-height:1.5}
+.atlas-note{font-size:16px;line-height:1.7;font-weight:500;padding:14px 18px;min-height:calc(5.1em + 28px);color:#392d32}
+.atlas-caption{text-align:center;color:#80512e;font-size:14px}
+.logrow .log-targets{flex:1 1 140px;overflow-wrap:anywhere;font-size:.9em}
+@media(max-width:560px){
+ .atlas-sections button svg{display:none}
+ .atlas-sections~.manual .guide-mode button{font-size:14px}
+ .atlas-heroes{padding:5px 10px 15px}
+ .atlas-decks,.wide .atlas-decks+.tabs{margin-inline:10px}
+ .atlas-roster{gap:4px}
+ .atlas-roster button{padding:4px 0;font-size:14px;border-radius:9px}
+ .atlas-roster .face{width:100%}
+ .atlas-poster{gap:10px;padding:12px}
+ .atlas-poster>.face{width:31%}
+ .atlas-name,.atlas-move{gap:8px}
+ .atlas-move{margin:4px 0}
+ .atlas-move b{font-size:18px}
+ .atlas-poster p{font-size:16px}
+ .atlas-note{padding:10px 14px;min-height:calc(8.5em + 20px)}
+}
+@media(max-width:350px){
+ .atlas-sections button{padding-inline:0}
+ .atlas-roster{gap:2px}
+ .atlas-poster{padding:10px 8px;gap:7px}
+ .atlas-move span{padding-inline:4px}
+ .atlas-cards .price{margin-left:5px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .atlas-heroes{padding-top:2px}
+ .atlas-roster .face{height:40px;width:40px}
+ .atlas-poster>.face{width:105px}
+ .atlas-poster{padding-block:4px}
+ .atlas-name h3{font-size:24px}
+ .atlas-move{margin:0}
+ .atlas-decks{margin-bottom:6px}
+ .atlas-decks button{padding-block:3px}
+ .wide .atlas-decks+.tabs{margin-bottom:5px}
+}

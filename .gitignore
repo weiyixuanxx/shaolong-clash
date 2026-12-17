@@ -1,0 +1,16 @@
+node_modules/
+dist/
+data/
+.wrangler/
+coverage/
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.tsbuildinfo
+.env*
+.dev.vars*
+*.pem
+*.key
+.npmrc
+.DS_Store

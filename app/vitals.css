@@ -1,0 +1,53 @@
+/* The meter follows the width of its nameplate, including the target picker. */
+.board .player .info{width:100%;padding-inline:4px;padding-bottom:3px}
+.vt-vitals{--vt-heart:31px;--vt-dot:19px;--vt-wrap:15px;display:block;container:vt / inline-size;width:100%;min-width:0;flex:none;line-height:0}
+.vt-vitals.vt-mini{--vt-heart:21px;--vt-dot:15px;--vt-wrap:10px}
+.vt-row,.vt-health{display:flex;align-items:center;justify-content:center}
+.vt-row{gap:4px}
+.vt-health{flex:none}
+.vt-row .vt-health svg{height:var(--vt-heart);width:auto;display:block}
+.vt-pair .vt-health svg{height:min(var(--vt-heart),19cqi)}
+.vt-energy{--vt-unit:var(--vt-dot);display:grid;grid-template-columns:repeat(var(--vt-cols),minmax(0,1fr));width:min(100%,calc(var(--vt-unit) * var(--vt-cols)));flex:0 1 auto;min-width:0;align-content:center;line-height:0}
+.vt-energy.vt-wrap{--vt-unit:var(--vt-wrap)}
+.vt-energy svg,.account .vt-energy svg{display:block;aspect-ratio:1;width:100%;height:auto}
+.vt-level{transition:clip-path .25s ease-out}
+.account .vt-large{--vt-dot:26px;--vt-wrap:16px;width:clamp(104px,13vw,154px);max-width:calc(var(--vt-unit) * var(--vt-cols));flex-shrink:0}
+@container vt (max-width:115px){
+ .vt-row{gap:2px}
+ .vt-row:not(.vt-pair) .vt-health svg{height:min(var(--vt-heart),28cqi)}
+}
+@container vt (max-width:105px){
+ .vt-pair{flex-direction:column;gap:0}
+ .vt-pair .vt-health svg{height:min(var(--vt-heart),22px)}
+ .vt-pair .vt-energy{--vt-dot:15px;--vt-wrap:8px}
+}
+@container vt (max-width:66px){
+ .vt-row{flex-direction:column;gap:0}
+ .vt-row:not(.vt-pair) .vt-health svg,.vt-pair .vt-health svg{height:min(var(--vt-heart),17px)}
+ .vt-row .vt-energy{--vt-wrap:7px}
+}
+@container (max-height:370px){
+ .board .vt-vitals{--vt-heart:22px;--vt-dot:16px;--vt-wrap:11px}
+}
+@container (max-height:165px){
+ .tp-list .vt-mini{display:none}
+}
+@media(max-width:800px){
+ .traytop .account .vt-large{--vt-dot:18px;--vt-wrap:13px;width:min(21vw,102px)}
+}
+@media(max-width:435px){
+ .board .player .info{padding-inline:2px}
+ .traytop .tabs button{padding-inline:4px}
+ .traytop .account .vt-large{width:20vw}
+}
+@media(max-width:355px){
+ .traytop .tabs button svg{display:none}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .board .vt-row{flex-direction:row;gap:1px}
+ .board .vt-pair .vt-health svg{height:14px}
+ .board .vt-row:not(.vt-pair) .vt-health svg{height:18px}
+ .board .vt-row .vt-energy{--vt-wrap:8px}
+ .traytop .account .vt-large{width:min(14vw,117px);--vt-wrap:12px}
+}
+@media(prefers-reduced-motion:reduce){.vt-level{transition:none}}

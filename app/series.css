@@ -1,0 +1,202 @@
+/* Match settings */
+.invite-label,.latency,.options .choose-time,.socialhead,.silence,.replay,.resultlinks,.scoretitle,.scoretitle b,.roundresult,.standwrap,.racer,.switchstats,.endbubbles>div{display:flex;align-items:center}
+.latency{color:#90efd1;gap:4px;font:700 14px Arial;letter-spacing:0;margin-left:14px}
+.latency.slow{color:#ffad7c}.latency svg{height:17px;width:17px}
+.lobby-box{padding-top:clamp(14px,2.4dvh,27px);padding-bottom:clamp(14px,2.6dvh,27px)}
+.lobbyfoot{gap:18px;border-top:2px dashed #7381a577;margin-top:18px;padding-top:18px}
+.options{display:flex;flex-direction:column;gap:10px;min-width:0;max-width:100%}
+.options .choose-time{justify-content:space-between;gap:14px}
+.options .choose-time b{white-space:nowrap;display:flex;align-items:center;font-size:15px}
+.options .choose-time button{min-width:52px;padding:8px 6px;font-size:15px}
+/* Both sliders share the games column. A thumb at the final stop means unlimited. */
+.options{--clock-label:103px;--clock-ink:#ffe16a;--clock-dim:#c4d6ee;--track:#526481;--toggle:#334362;width:100%}
+.training .options{--clock-ink:#8f4106;--clock-dim:#745335;--track:#ddc899;--toggle:#efdeba}
+.options .choose-time{gap:8px}
+.options .choose-time>b{flex:0 0 var(--clock-label)}
+.options .choose-time>div{flex:1;min-width:0}
+.options .choose-time>div button{flex:1;white-space:nowrap}
+.match-clock{display:grid;grid-template-columns:var(--clock-label) minmax(0,1fr) 52px;align-items:center;gap:8px;line-height:1.2}
+.clock-caption{text-align:left}
+.clock-caption b{font-size:15px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.clock-caption svg{width:18px;height:18px}
+.clock-caption span{display:block;font-weight:950;font-size:16px;margin:3px 0 0 24px;color:var(--clock-ink);font-variant-numeric:tabular-nums}
+.clock-scale{min-width:0}
+.clock-scale input[type=range]{display:block;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y;width:100%;height:32px;border:0;box-shadow:none;user-select:none;margin:0;padding:0;background:linear-gradient(to right,#ffbd1c var(--fill),var(--track) var(--fill)) center/100% 8px no-repeat;background-clip:content-box;border-radius:8px}
+.clock-scale input::-webkit-slider-runnable-track{height:12px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--ink)}
+.clock-scale input::-moz-range-track{height:12px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--ink)}
+.clock-scale input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:23px;height:23px;margin-top:-6px;border:2px solid var(--ink);border-radius:50%;background:radial-gradient(circle at 36% 26%,#fffce6 10%,#ffdb50 16% 49%,#ff9823 66%);box-shadow:0 2px var(--ink)}
+.clock-scale input::-moz-range-thumb{width:19px;height:19px;border:2px solid var(--ink);border-radius:50%;background:radial-gradient(circle at 36% 26%,#fffce6 10%,#ffdb50 16% 49%,#ff9823 66%);box-shadow:0 2px var(--ink)}
+.clock-scale input:active{cursor:grabbing}
+.clock-scale input:focus-visible{outline-offset:0}
+.clock-ticks{position:relative;margin:0 11.5px;height:13px;color:var(--clock-dim);font:700 12px/1 Arial,sans-serif;pointer-events:none}
+.clock-ticks span{position:absolute;transform:translateX(-50%)}
+.clock-ticks span:before{content:"";position:absolute;left:50%;top:-5px;height:3px;width:1px;background:currentColor}
+.clock-infinity{flex-direction:column;min-height:43px;gap:1px;line-height:1.15;font-size:12px;font-weight:900;border-radius:10px;background:var(--toggle);color:var(--clock-dim)}
+.clock-infinity svg{height:21px;width:24px;stroke-width:3.25}
+.clock-infinity[aria-pressed=true]{background:linear-gradient(#ffeb67,#ffbf20);color:#151931;box-shadow:inset 0 0 0 2px var(--ink)}
+.training .clock-infinity:focus-visible,.training .clock-scale input:focus-visible{outline-color:#0077b0}
+@media(max-width:720px){
+ .options{--clock-label:70px}
+ .match-clock{grid-template-columns:var(--clock-label) minmax(0,1fr) 47px;gap:6px}
+ .clock-caption b{font-size:14px}
+ .clock-caption svg{display:none}
+ .clock-caption span{margin-left:0;font-size:15px}
+ .clock-ticks{font-size:11px}
+}
+@media(max-width:370px){
+ .clock-ticks span:nth-child(even){display:none}
+}
+.opengame{display:flex;flex-direction:column;gap:14px;text-align:center}
+.opengame small{font-weight:700;font-size:14px;color:#c5d5f4}
+.training{text-align:center}.training .options{margin:20px 0 16px}
+.training .options .choose-time button{color:#624830;background:#efdeba;font-size:14px;min-width:46px}
+.training .options .choose-time button.marked{color:#161c32;background:#ffce31;box-shadow:inset 0 0 0 2px #17172a}
+.practice-note{font-size:14px;color:#80512b}
+.lobby .spot,.lobby .empty{min-height:clamp(100px,16dvh,156px)}
+.lobby .spot>.face{height:clamp(62px,10.8dvh,105px)}
+.game .emote-button,.game .rank-button{color:#ffdb50}
+.game .emote-button svg{width:66%;height:66%;fill:#ffdd5b;stroke:#16203c}
+.game .rank-button svg{fill:#e48726;stroke:#ffde5c}
+.roundclock{gap:12px;padding-inline:15px}
+.roundclock small{font-size:.79em;color:#ffdf65;padding-right:10px;margin-right:10px;border-right:2px solid #67758f}
+
+/* Reactions */
+.socialback{position:fixed;z-index:21;inset:0;background:#070b262b}
+.emotes{position:absolute;right:max(16px,2vw);top:70px;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;padding:16px 18px 14px;border-radius:22px;background:linear-gradient(#364869,#17213d);border:3px solid var(--ink);box-shadow:inset 0 2px #8490aa,0 5px var(--ink),0 16px 30px #0b112a66;color:white;width:min(365px,94vw);animation:in .18s ease-out;scrollbar-width:thin}
+.emotes strong{font-size:18px;color:#ffda50}
+.socialhead{gap:14px}.silence{margin-left:auto;color:#d8e2f5;font-size:14px;gap:6px}
+.silence svg{width:17px}.silence[aria-pressed=true]{color:#ffdd88}
+.emotes .orb.close{width:32px;height:32px}
+.reactgrid,.taunts{display:grid;gap:9px;margin:9px 0 13px}
+.reactgrid{grid-template-columns:repeat(3,1fr)}
+.reactgrid button,.taunts button{background:#19233f;border:2px solid #11172e;box-shadow:inset 0 2px #ffffff20,0 2px #546383;border-radius:12px}
+.reactgrid button{padding:3px 0;background:radial-gradient(#526188,#253255)}
+.reactgrid button:not(:disabled):hover,.taunts button:not(:disabled):hover{border-color:#ffdb42}
+.sticker{display:inline-flex;align-items:center;justify-content:center;width:clamp(42px,7.5dvh,66px);aspect-ratio:1}
+.sticker>svg{width:100%;height:100%}
+.taunts{grid-template-columns:repeat(2,1fr)}
+.taunts button{padding:9px 5px;font-size:16px;color:#fff4cc}
+.emotes small{display:block;color:#c5d5ef;text-align:center;font-size:13px}
+.speech{position:absolute;top:-8%;left:75%;display:flex;align-items:center;justify-content:center;background:#fff9d4;color:#10152a;padding:4px 8px;border:3px solid var(--ink);box-shadow:0 3px var(--ink);border-radius:18px 18px 18px 4px;white-space:nowrap;pointer-events:none;transform-origin:bottom left;z-index:9;animation:slPop .25s cubic-bezier(.2,.78,.29,1.5)}
+.speech.mirrored{right:75%;left:auto;transform-origin:bottom right;border-radius:18px 18px 4px 18px}
+.speech .sticker{width:clamp(39px,4.7vw,72px)}
+.speech b{padding:6px 1px;font-size:clamp(14px,1.4vw,22px)}
+.spot .speech{left:53%;top:18%}.spot .speech.mirrored{left:auto;right:53%}
+.player:has(.speech),.spot:has(.speech){z-index:5}
+@keyframes slPop{from{opacity:0;scale:.45;rotate:-10deg}to{opacity:1;scale:1;rotate:0deg}}
+.endbubbles{position:absolute;left:0;top:-24px;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:7}
+.endbubbles>div{border:3px solid var(--ink);color:var(--ink);background:#fff7cc;border-radius:14px;padding:4px 10px;gap:9px;width:max-content;animation:slPop .24s ease}
+.endbubbles .sticker{width:44px}
+
+/* Scoreboard and the final MVP podium */
+.endshade{background:#050d24bf;overflow:auto;padding:16px 0 25px;overscroll-behavior:contain}
+.standwrap{margin:auto;padding:12px;max-width:100%;width:min(960px,98vw);justify-content:center;position:relative}
+.medals{width:100%;display:grid;grid-template-columns:38% 62%;position:relative;border:4px solid #090e21;box-shadow:0 7px #080d21,0 24px 70px #0a0c1dad;border-radius:27px;animation:in .28s cubic-bezier(.26,.86,.3,1.22);background:#142343}
+.podium{border-radius:23px 0 0 23px;padding:28px 16px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,transparent 10%,#18224830 53%,#141e3dbf 90%),repeating-conic-gradient(at 50% 49%,#ffef7d22 0deg 8deg,transparent 8deg 18deg),radial-gradient(#ffc351,#e46629 47%,#762938 79%);color:white;box-shadow:inset 0 0 0 3px #ffdc7e80;text-align:center;min-width:0;position:relative;isolation:isolate}
+.podium:before,.podium:after{content:'';position:absolute;pointer-events:none;left:8%;right:8%;height:8px;background:repeating-linear-gradient(-59deg,#ffbf37 0px 9px,#1b152c 9px 18px);opacity:.65;border-radius:7px;z-index:-1}
+.podium:before{top:11px}.podium:after{bottom:11px}
+.intermission .podium{background:repeating-conic-gradient(at 50% 49%,#e4ebff12 0deg 8deg,transparent 8deg 18deg),radial-gradient(#28dfeb,#007aa4 48%,#2a2757 89%)}
+.bigmvp{width:106%;max-width:355px;position:relative;z-index:1;filter:drop-shadow(0 6px 1px #310b3480);animation:slPop .6s .17s cubic-bezier(.18,.91,.22,1.26) both}
+.podium h2,.champname{color:#ffe061;font-style:italic;line-height:1.3;font-size:clamp(32px,4vw,53px);-webkit-text-stroke:.14em #13152b;paint-order:stroke fill;text-shadow:0 .1em #151326;transform:rotate(-4deg);font-weight:1000}
+.champions{display:flex;justify-content:center;align-items:end;width:100%;max-width:320px;margin:8px 0 -12px;flex-wrap:wrap}
+.champions .face{width:68%;height:auto;max-height:25dvh;min-width:0;filter:drop-shadow(0 5px 1px #43192c6b);animation:champ .53s cubic-bezier(.18,.73,.26,1.27) both}
+.champions:has(:nth-child(2)) .face{width:49%}.champions:has(:nth-child(3)) .face{width:33%}
+@keyframes champ{from{transform:translateY(15px) scale(.45);opacity:0}to{opacity:1;transform:translateY(0) scale(1)}}
+.champname{position:relative;font-size:clamp(23px,2.5vw,34px);color:#fff9dd;line-height:1.2;overflow-wrap:anywhere;margin-top:4px;max-width:98%;transform:rotate(-3deg)}
+.podium:has(.champions :nth-child(2)) .champname{font-size:21px}
+.podium p{margin-top:15px;padding:6px 15px;border-radius:26px;font-size:15px;background:#121931da;color:#ffe690}
+.leaderboard{min-width:0;background:#fff3ce;color:#171c38;border-radius:0 23px 23px 0;border-left:4px solid var(--ink);padding:22px 26px 18px;display:flex;flex-direction:column}
+.scoretitle{gap:10px;justify-content:space-between}
+.scoretitle b{gap:7px;font-size:clamp(20px,2vw,26px);font-weight:950}
+.scoretitle b svg{color:#5a3218;fill:#ffbc27}
+.scoretitle span{margin-right:auto;border:2px solid #231931;border-radius:30px;padding:3px 12px;font-size:14px;background:#ffd858}
+.scoretitle .orb.close{width:34px;height:34px}
+.roundresult{display:flex;gap:12px;background:#efdcb1;border-radius:10px;padding:7px 12px;margin-top:14px;color:#6b4326;font-size:15px;overflow-wrap:anywhere}
+.roundresult em{margin-left:auto;white-space:nowrap;color:#b13c22;font-style:normal}
+.stats-inner{overflow:auto;min-height:0;padding:0 22px 18px}
+.switchstats{gap:5px;margin:14px 0 10px}
+.switchstats button{font-size:15px;flex:1;background:#e9d7aa;color:#70573e;padding:7px;border-radius:9px}
+.switchstats .chosen{background:#19233c;color:#ffdc56}
+.standings,.recap,.scoreguide{min-height:122px}
+.standing{display:grid;grid-template-columns:9% minmax(0,1fr) 21% 17% 14%;align-items:center;border-radius:10px;min-height:clamp(38px,5.55dvh,50px);margin-top:4px;text-align:center;background:#f7e6bf;font-size:15px;font-variant-numeric:tabular-nums;animation:fadeRow .23s calc(var(--num)*.045s) both}
+@keyframes fadeRow{from{opacity:0;translate:4px 0}to{opacity:1;translate:0 0}}
+.standing>span:nth-child(2){text-align:left;padding-left:4px}
+.standing.toprank{background:linear-gradient(125deg,#ffd854,#ffea95);box-shadow:inset 0 0 0 2px #edb534}
+.standing.sthead{font-size:13px;min-height:25px;color:#735639;background:transparent}
+.sthead b{font-size:13px}
+.racer{min-width:0;gap:5px}.racer .face{width:34px;height:34px;flex-shrink:0}.racer strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.racer em{font-size:12px;background:#212440;color:#ffe268;padding:1px 4px;border-radius:5px;font-style:normal}
+.points{font-size:19px;font-weight:1000;color:#1b263b}
+.scoreguide,.recap{background:#f8e6bc;padding:12px 14px;border-radius:12px;color:#4c382e}
+.scoreguide p{font-weight:500;margin-top:9px;font-size:15px;line-height:1.55}
+.recap{max-height:34dvh;overflow:auto}
+.recap>div{display:grid;grid-template-columns:70px 1fr 76px;align-items:center;padding:9px 0;font-size:15px;gap:6px}
+.recap>div+div{border-top:1px dashed #be9a60}.recap b{overflow-wrap:anywhere}.recap span:last-child{text-align:right;color:#7c5431}
+.statnote,.resultlinks{font-size:14px;text-align:center;color:#694831;margin-top:15px}
+.replay{justify-content:center;gap:14px;margin-top:auto;padding-top:21px;min-height:76px}
+.replay .action{min-width:60%}.replay .orb{width:47px;height:47px}
+.resultlinks{justify-content:center;gap:21px;margin-top:18px}.resultlinks button{border-bottom:1px solid #937e63}
+@media(max-width:840px){
+ .lobbyfoot{flex-direction:column;margin-top:13px;padding-top:13px;gap:12px}.options{width:100%;gap:8px}
+ .options .choose-time{gap:6px}.options .choose-time>div{gap:4px}.options .choose-time button,.training .options .choose-time button{font-size:14px;padding:8px 6px;min-width:0}
+ .options .choose-time b{font-size:14px}.opengame{width:100%;gap:12px}.opengame small{font-size:13px}.opengame .action{min-height:45px}
+ .game .tools,.game .line{gap:6px}
+ .game:not(.lobby) .minor{display:none}
+ .medals{grid-template-columns:32% 68%}
+ .leaderboard{padding:15px}.scoretitle{gap:7px}.standing{font-size:14px}.standwrap{padding:4px}
+ .podium p{font-size:14px;padding:6px 10px}
+ .switchstats button{font-size:14px}
+ .standing.sthead{font-size:12px}.racer .face{width:30px;height:30px}
+ .stats-inner{padding:0 12px 15px}
+}
+@media(max-width:650px){
+ .lobby .spot>.face{height:clamp(52px,9dvh,82px)}
+ .lobby .spot,.lobby .empty{min-height:clamp(96px,15dvh,134px)}
+ .lobby .spot .speech{left:5%;top:20%}.lobby .spot .speech.mirrored{right:6%}
+ .latency{margin-left:6px;font-size:12px}.latency svg{width:14px}
+ .lobby .options .choose-time button,.training .options .choose-time button{padding:7px 5px}
+ .roundclock{min-width:0;left:42%;top:6px;padding:3px 10px 9px;gap:10px}
+ .roundclock>span{display:flex;flex-direction:column;gap:3px;font-size:13px}
+ .roundclock small{font-size:12px;margin:0;padding:0;border:0}
+ .game:not(.lobby) .line,.game:not(.lobby) .tools{gap:5px}
+ .game .emotes{top:54px;max-height:calc(100dvh - 64px);right:3vw;padding:14px}
+ .reactgrid,.taunts{gap:7px}.reactgrid{grid-template-columns:repeat(3,1fr)}
+ .speech{padding:3px;border-radius:12px 12px 12px 2px;top:4%;left:63%}.speech.mirrored{right:63%;left:auto}
+ .speech b{font-size:13px}.speech .sticker{width:40px}
+ .medals{grid-template-columns:100%;width:min(464px,100%);border-radius:22px}
+ .podium{border-radius:17px 17px 0 0;display:grid;grid-template-columns:43% 57%;grid-template-rows:auto auto auto;padding:10px 10px 12px;align-items:center}
+ .podium:before,.podium:after{display:none}
+ .champions{grid-row:1/4;grid-column:1;margin:0;align-self:center}
+ .champions .face{max-height:15dvh;width:100%}
+ .bigmvp{grid-column:2;width:min(38vw,18dvh);margin:auto}
+ .champname,.podium h2{font-size:21px;transform:rotate(-2deg);margin:2px 0 4px;grid-column:2}
+ .podium:has(.champions :nth-child(2)) .champname{font-size:17px}
+ .podium p{grid-column:2;margin:3px auto 0;border:0;font-size:13px;padding:4px 9px}
+ .podium:not(:has(.champions)){display:flex}
+ .leaderboard{border-left:0;border-top:3px solid var(--ink);border-radius:0 0 17px 17px;padding:12px 10px}
+ .roundresult{margin-top:7px;font-size:14px;padding:5px 8px}.switchstats{margin:9px 0 6px}
+ .standing{grid-template-columns:10% minmax(0,1fr) 21% 17% 16%;font-size:13px;min-height:clamp(33px,5dvh,40px)}
+ .sthead b,.standing.sthead{font-size:12px;min-height:20px}
+ .points{font-size:16px}.racer{gap:3px}.racer .face{width:25px;height:25px}
+ .replay{padding-top:12px;min-height:52px}.replay .action{min-height:42px;font-size:17px}.resultlinks{margin-top:16px}
+ .endshade{padding:8px 0 20px}
+ .endbubbles{top:1%;left:2%}.endbubbles .sticker{width:33px}
+}
+@media(max-width:410px){
+ .game:not(.lobby) header{left:6px;right:6px}
+ .game:not(.lobby) .tools,.game:not(.lobby) .line{gap:3px}
+ .game:not(.lobby) header .orb{width:31px;height:31px}
+ .lobby .minor{padding:7px 9px;gap:5px}
+ .game.lobby .orb{height:34px;width:34px}
+ .lobby .options b svg,.training .options b svg{display:none}
+ .options .choose-time b{font-size:14px}.options .choose-time button,.training .options .choose-time button{font-size:13px}
+ .roundclock{padding-inline:6px;gap:6px}
+}
+@media(max-width:355px){.game:not(.lobby) .roundclock{left:39%;padding-inline:4px}.lobby .minor span{display:none}.latency{display:none}.options .choose-time button,.training .options .choose-time button{font-size:12px}}
+@media(max-height:560px) and (orientation:landscape){
+ .standwrap{padding:0}.endshade{padding:8px 0 12px}.leaderboard{padding:8px 16px}.podium{padding:12px}
+ .switchstats{margin:6px 0 0}.switchstats button{padding:4px}.standing{min-height:28px}.racer .face{width:24px;height:24px}
+ .scoretitle b{font-size:19px}.roundresult{margin-top:6px;padding:4px 9px}.replay{padding-top:9px;min-height:42px}.replay .action{min-height:36px;font-size:16px}
+ .resultlinks{margin-top:10px}.bigmvp{width:90%}.emotes{top:8px;max-height:94dvh}.reactgrid{grid-template-columns:repeat(6,1fr)}
+ .champions .face{max-height:26dvh}.game .rank-button{width:32px;height:32px}
+}

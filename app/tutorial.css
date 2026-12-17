@@ -1,0 +1,107 @@
+/* Only the tutorial reserves a strip for the coach. Keep the real arena interactive. */
+.game.academy{--guide-h:clamp(84px,10.2dvh,98px);--guide-gap:10px;--head-h:66px}
+.academy .board{top:var(--head-h);bottom:calc(var(--deck) + var(--guide-h) + var(--guide-gap))}
+.academy .cloth{bottom:calc(-1 * (var(--guide-h) + var(--guide-gap)))}
+.academy.over .board{bottom:var(--deck)}
+.academy .lesson-progress{position:absolute;left:50%;top:-3px;transform:translateX(-50%);padding:6px 18px 9px;border:var(--line);border-radius:14px;background:linear-gradient(#34446c,#15213e);box-shadow:inset 0 2px #7381af,0 3px var(--ink)}
+.lesson-progress div{display:flex;align-items:center;gap:5px}
+.lesson-progress div:first-child{gap:14px;font-size:16px;line-height:1.4;white-space:nowrap;color:#ffdc56}
+.lesson-progress div b{color:#fff}
+.lesson-progress div span:last-child{color:#84fbd6;font-size:14px}
+.lesson-progress i{background:#090e23;border-radius:5px;height:5px;margin-top:5px;flex:1;width:26px}
+.lesson-progress .filled{background:linear-gradient(#ffea67,#ffb324)}
+.lesson-coach{position:absolute;z-index:4;bottom:calc(var(--deck) + var(--guide-gap));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;width:min(94%,830px);height:var(--guide-h);padding:8px 20px 10px 14px;border:3px solid #0b1028;border-radius:18px;color:white;background:linear-gradient(117deg,#245ba4,#152952 56%,#182342);box-shadow:inset 0 0 0 2px #7599d0,0 4px 0 #0a0e23,0 4px 16px #090d2266}
+.lesson-coach:before{content:'';position:absolute;inset:3px;border-radius:14px;z-index:-1;background:radial-gradient(#b1ccff55 19%,transparent 24%) 0 0/8px 8px;mask-image:linear-gradient(110deg,#111,transparent 23%,transparent 72%,#111)}
+.coach-icon{display:grid;place-items:center;color:#15162e;flex-shrink:0;width:52px;height:52px;background:linear-gradient(#fff084,#ffb317);border-radius:14px;border:3px solid var(--ink);box-shadow:inset 0 3px #fff8,0 3px #0c142b;rotate:-9deg}
+.coach-icon svg{width:67%;height:67%;stroke-width:2.6}
+.lesson-coach.done .coach-icon{background:linear-gradient(#a5ffdf,#2ce6ab)}
+.lesson-coach h2{line-height:1.36;font-size:clamp(17px,1.5vw,22px);color:#ffde54;font-weight:1000;text-shadow:0 2px #0b122d}
+.lesson-coach p{font-size:16px;line-height:1.38;font-weight:600}
+.lesson-coach .action{margin-left:auto;min-height:43px;font-size:17px;padding:6px 14px}
+.academy .lesson-pick,.academy .lesson-aim .info,.academy .lock:enabled,
+.academy [data-guide="def"] .tabs button.def,.academy [data-guide="atk"] .tabs button.atk,.academy [data-guide="econ"] .tabs button.econ{
+ outline:3px solid #ffdc4b;outline-offset:1px;box-shadow:0 0 0 3px #fffcac,0 0 23px #ffc538;animation:coachPulse 1.3s ease-in-out infinite}
+.academy .lesson-aim .aim{background:#ffdc4b;color:var(--ink)}
+@keyframes coachPulse{50%{outline-color:#ffffea;box-shadow:0 0 0 3px #fff,0 0 22px #ffe974a1;filter:brightness(1.13)}}
+.academy .rps-card{padding-bottom:13px}
+.academy .lesson-claim{display:flex;margin:15px auto 0}
+.lesson-back,.lesson-repeat{display:flex;gap:6px;margin:14px auto 0;color:#d9e5ff;font-size:15px;padding:5px 16px;text-decoration:underline;text-underline-offset:4px}
+.lesson-finish{position:absolute;z-index:6;inset:auto 0 0;height:var(--deck);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(125deg,#29396d,#141c36);box-shadow:0 -3px 0 #182448,0 -6px #6a88c0;text-align:center;padding:10px}
+.lesson-finish h2{font-size:clamp(24px,3.6dvh,42px);color:var(--sun);font-style:italic;text-shadow:0 3px #a2391b}
+.lesson-finish h2 svg{margin-right:10px;width:1.1em;height:1.1em}
+.lesson-finish p{max-width:560px}
+.lesson-repeat{margin:0}
+.academy .board .centerstage .boom{font-size:clamp(20px,min(3vw,9cqh),46px);white-space:nowrap}
+@media(max-width:850px){
+ .game.academy{--guide-h:92px;--head-h:60px}
+ .lesson-coach{gap:10px;border-radius:14px;padding:8px 13px}
+ .lesson-coach p{font-size:15px}
+ .coach-icon{width:42px;height:42px}
+ .academy header .minor{display:none}
+ .academy .lesson-progress{left:42%}
+}
+@media(max-width:635px){
+ .game.academy{--guide-h:94px;--guide-gap:8px;--head-h:56px}
+ .academy .lesson-progress{padding:5px 10px 8px;left:40%;top:-4px;border-width:2px}
+ .lesson-progress div:first-child{gap:8px;font-size:14px}
+ .lesson-progress div span:last-child{font-size:13px}
+ .lesson-progress i{width:17px;height:4px}
+ .lesson-coach{width:98%;gap:8px;padding:6px 10px 8px;border-width:2px}
+ .lesson-coach p{font-size:14px;line-height:1.3}
+ .lesson-coach h2{font-size:16px}
+ .lesson-coach .action{padding:6px 8px;min-height:40px;font-size:15px}
+ .coach-icon{width:35px;height:35px;border-width:2px;border-radius:10px}
+ .lesson-coach.done .coach-icon,.lesson-sound{display:none}
+ .lesson-finish{gap:10px}.lesson-finish .action{font-size:16px;min-height:41px}
+ .academy .board .centerstage span{font-size:13px}
+ .academy .board .centerstage .boom{font-size:21px}
+ .academy .board .centerstage .bonus-pop{font-size:17px}
+}
+@media(max-width:385px){
+ .academy .lesson-progress{left:38%;padding-inline:7px}
+ .lesson-progress div:first-child{gap:5px}
+ .academy .lesson-progress div b{font-size:13px}
+ .academy .lesson-coach .coach-icon{display:none}
+ .academy .lesson-coach p{font-size:13px}
+}
+@media(max-height:690px){
+ .game.academy{--head-h:54px;--guide-h:80px;--guide-gap:8px}
+ .academy .lesson-coach p{font-size:14px;line-height:1.23}
+ .lesson-coach h2{font-size:16px}
+ .academy .lesson-progress{padding-block:4px 6px}
+ .lesson-progress div:first-child{font-size:14px}
+ .academy .board .centerstage span{display:none}
+ .academy .board .player{--size:min(13cqw,17cqh,65px)}
+ .academy .lesson-coach .coach-icon{display:none}
+ .academy .board .player .stamp{left:91%;bottom:18%;width:auto;white-space:nowrap}
+ .academy .board .player .stamp.flip{left:auto;right:91%}
+ .academy .board .player .stamp span,.academy .board .player .stamp small{display:none}
+}
+@media(max-height:620px) and (orientation:portrait){
+ .game.academy{--deck:198px;--guide-h:90px}
+ .academy .lesson-coach p{font-size:13px}
+ .academy .lesson-coach h2{font-size:15px}
+ .academy .lesson-progress{left:36%}
+ .academy .board .player .stamp{display:none}
+ .academy .board .player .char{min-height:38px;min-width:38px}
+ .academy .lesson-finish{gap:6px;font-size:14px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .game.academy{--guide-h:57px;--guide-gap:7px;--head-h:38px;--deck:38dvh}
+ .academy header .minor,.academy .board .centerstage,.academy .board .player .stamp,.academy .lesson-coach .coach-icon,.academy .lesson-progress div:nth-child(2){display:none}
+ .academy .lesson-progress{top:0;left:42%}
+ .lesson-coach{gap:6px;width:min(92%,775px);padding:4px 10px;border-width:2px}
+ .lesson-coach>div{display:flex;align-items:center;gap:13px}
+ .lesson-coach h2{font-size:15px;white-space:nowrap}
+ .academy .lesson-coach p{font-size:13px}
+ .lesson-coach .action{font-size:14px;min-height:31px;padding:3px 7px}
+ .academy .lesson-finish{height:calc(var(--deck) + 28px);font-size:14px;gap:6px}
+ .lesson-finish .lesson-repeat{position:absolute;left:12%;bottom:14px}
+ .lesson-finish h2{font-size:18px}
+ .lesson-finish .action,.academy .lesson-claim{font-size:15px;min-height:32px}
+ .academy .lesson-claim,.academy .lesson-back{margin-top:8px}
+ .academy .board .player{width:80px}
+ .academy .board .player.self{top:76%!important}
+ .academy .board .player:not(.self){max-width:76px}
+}
+@media(prefers-reduced-motion:reduce){.academy .lesson-pick,.academy .lesson-aim .info,.academy .lock:enabled,.academy .tray .tabs button{animation:none!important}}

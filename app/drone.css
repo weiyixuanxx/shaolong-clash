@@ -1,0 +1,103 @@
+/* A second volley after the ordinary weapon reveal. */
+.df-layer,.df-shot{position:absolute;inset:0;pointer-events:none}
+.df-layer{z-index:7;overflow:hidden;--df-flight:700ms;--df-size:clamp(52px,min(11cqw,19cqh),104px)}
+.df-shot{--df-land:calc(var(--df-wait) + var(--df-flight))}
+.df-carrier{
+ position:absolute;width:0;height:0;
+ animation:df-direct var(--df-flight) var(--df-wait) cubic-bezier(.47,.02,.8,.56) both;
+ transform:rotate(var(--df-angle))
+}
+@keyframes df-direct{
+ from{left:var(--df-x);top:var(--df-y)}
+ to{left:var(--df-tx);top:var(--df-ty)}
+}
+@supports(offset-path:path("M0 0 Q20 10 40 0")){
+ .df-carrier{left:0;top:0;offset-path:var(--df-path);offset-rotate:auto;transform:none;animation-name:df-arc}
+}
+@keyframes df-arc{from{offset-distance:0%}to{offset-distance:100%}}
+.df-rocket{
+ position:absolute;width:var(--df-size);height:auto;translate:-65% -50%;overflow:visible;
+ filter:drop-shadow(0 2px 1px #0c0f30aa) drop-shadow(0 0 5px #ffdb53a1);
+ animation:df-ignite var(--df-flight) var(--df-wait) both
+}
+@keyframes df-ignite{
+ 0%{opacity:0;transform:scale(.28)}
+ 16%{opacity:1;transform:scale(1.12)}
+ 30%{transform:scale(1)}
+ 88%{opacity:1;transform:scale(1.05,.96)}
+ 100%{opacity:0;transform:scale(.82,.68)}
+}
+.df-exhaust{transform-origin:65px 39px;animation:df-jet 82ms var(--df-wait) 9 alternate}
+@keyframes df-jet{to{transform:scale(.63,1.07)}}
+.df-impact{
+ position:absolute;left:var(--df-tx);top:var(--df-ty);translate:-50% -50%;
+ width:calc(var(--df-size)*1.23);aspect-ratio:1;display:grid;place-items:center
+}
+.df-impact::after{
+ content:"";position:absolute;inset:9%;border-radius:50%;border:4px solid #fff9c0;
+ box-shadow:0 0 10px #ffab23,inset 0 0 10px #ffab23;
+ animation:df-pulse .47s var(--df-land) ease-out both
+}
+.df-miss::after{inset:23%;border:3px dashed #b9e5ff;box-shadow:none}
+.df-burst{width:100%;animation:df-pop .59s var(--df-land) both}
+@keyframes df-pulse{
+ 0%{transform:scale(.24);opacity:0}
+ 12%{opacity:1}
+ 100%{transform:scale(1.62);opacity:0}
+}
+@keyframes df-pop{
+ 0%{opacity:0;transform:scale(.32) rotate(-18deg)}
+ 16%{opacity:1;transform:scale(1.14) rotate(5deg)}
+ 42%{opacity:.95;transform:scale(.91) rotate(-2deg)}
+ 100%{opacity:0;transform:scale(1.29) rotate(7deg)}
+}
+.df-plus{
+ position:absolute;translate:-50% -50%;z-index:1;
+ font:1000 italic clamp(22px,min(5.8cqw,9cqh),43px)/1 Arial,sans-serif;
+ letter-spacing:-.06em;color:#fff35d;-webkit-text-stroke:.17em #141431;paint-order:stroke fill;
+ text-shadow:0 .09em 0 #ed681b,0 .13em 0 #141431;
+ animation:df-score .86s var(--df-land) ease-out both
+}
+@keyframes df-score{
+ 0%{opacity:0;transform:scale(.3)}
+ 15%{opacity:1;transform:translateY(-30%) scale(1.3) rotate(-12deg)}
+ 35%,74%{opacity:1;transform:translateY(-47%) rotate(-6deg)}
+ 100%{opacity:0;transform:translateY(-100%)}
+}
+html[data-sl-motion="0"] .df-layer :is(.df-carrier,.df-impact){display:none}
+html[data-sl-motion="0"] .df-layer .df-plus{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+ .df-layer :is(.df-carrier,.df-impact){display:none}
+ .df-layer .df-plus{animation:none!important}
+}
+
+/* Arm separately from the card lock. Keep the hit area large on touch screens. */
+.controls .drone-launch{
+ display:flex;align-items:center;justify-content:center;flex:none;gap:6px;min-height:48px;
+ padding:3px 14px 3px 7px;white-space:nowrap;border-radius:13px;border:2px solid #9feaff;
+ background:linear-gradient(#315786,#142e56);color:#e0f9ff;
+ box-shadow:inset 0 2px #ffffff40,0 4px #101426,0 0 0 2px #0c1429
+}
+.drone-launch>svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px #0e193877)}
+.drone-launch span{display:grid;gap:2px;line-height:1.08}
+.drone-launch b{font-size:16px;font-weight:1000}
+.drone-launch small{font-size:12px;font-weight:800}
+.controls .drone-launch[data-ready=true]{
+ background:linear-gradient(#ff8650,#d33137);border-color:#ffdf90;color:white;
+ text-shadow:0 2px #741f2b;box-shadow:inset 0 2px #ffffff6b,0 4px #862235,0 0 0 2px #140f21
+}
+.controls .drone-launch[aria-pressed=true]{
+ background:linear-gradient(#9fffd9,#30cbb2);border-color:#ceffdf;color:#0a2036;
+ text-shadow:none;box-shadow:inset 0 2px #ffffff8f,0 3px #127079,0 0 0 2px #06142a
+}
+.drone-launch[aria-pressed=true]>svg{transform:rotate(-14deg) scale(1.12)}
+@media(max-width:635px),(max-height:560px) and (orientation:landscape){
+ .controls .drone-launch{min-height:42px;padding:4px 6px;gap:3px}
+ .drone-launch>svg{width:28px;height:28px}
+ .drone-launch b{font-size:13px}
+ .drone-launch small{font-size:11px}
+}
+@media(max-width:374px){.drone-launch>svg{display:none}}
+@media(max-height:560px) and (orientation:landscape){
+ .controls .drone-launch{min-height:32px;padding:1px 6px}
+}

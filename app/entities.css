@@ -1,0 +1,111 @@
+.board .player{width:147px}
+.board .player .info{border-radius:16px;padding-top:1px;background:linear-gradient(#30476a,#121931 69%);box-shadow:inset 0 2px #ffffff3d,0 3px #0a1021}
+.board .player .info strong{line-height:1.24}
+.board .player.self .info{box-shadow:inset 0 2px #ffffff55,0 3px #10142b,0 0 10px #f9be413b}
+.board .player.dead .info{filter:none;background:#22263b;border-color:#656980}
+.board .player.dead .info strong{color:#c4c8d7}
+.board .player.dead .info .vt-energy{filter:grayscale(.7);opacity:.7}
+.self .seat-social{bottom:5px}
+.disarm-list .vt-energy{--vt-dot:15px;--vt-wrap:10px;display:grid;gap:0}
+@container (min-width:801px) and (max-height:400px){
+ .board .player{width:130px;--size:min(10cqw,17cqh,75px)}
+ .board .player .info{padding-block:1px 2px}
+ .board .player .info strong{font-size:14px}
+}
+@container (max-width:800px){
+ .board .player{width:clamp(91px,24cqw,120px)}
+ .board .player .info{border-radius:11px}
+ .board.n6 .player{width:clamp(83px,24cqw,112px)}
+ .board .self .states{left:101%}
+}
+@container (max-height:345px){
+ .board .player .info{padding-block:1px;border-width:2px}
+ .board .player .info strong{font-size:13px}
+ .board .player .vt-pair{flex-direction:row;gap:1px}
+ .board .player .vt-pair .vt-health svg{height:min(16px,19cqi)}
+ .board .player .vt-pair .vt-energy{--vt-dot:13px;--vt-wrap:8px}
+ .board .player .vt-vitals{--vt-heart:21px}
+}
+@container (max-height:220px){
+ .board .player{width:min(23cqw,96px)}
+ .board .player .vt-vitals{--vt-heart:17px}
+}
+@media(max-width:375px){
+ .board .player .info strong{font-size:13px}
+}
+
+/* Anchor the pieces to the top of the owner's portrait. Keep the lower
+   right corner free for chat, and give four parts a second, higher row. */
+.player.self:has(.entity-rack){z-index:3;--piece:clamp(48px,min(9cqw,13cqh),88px)}
+.entity-rack{
+ position:absolute;left:50%;top:0;z-index:6;width:0;height:0;pointer-events:none;
+ --reach:calc(var(--size)*.55 + var(--piece)*.6);
+ --side-y:min(calc(var(--size)*.13),calc(var(--size) - var(--piece)*.52 - clamp(40px,6dvh,56px)));
+ --top-y:min(calc(var(--piece)*-.72),calc(var(--side-y) - var(--piece)*.84));
+}
+.entity{
+ position:absolute;left:var(--x,0);top:var(--y,var(--top-y));width:var(--piece);height:var(--piece);
+ transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;cursor:grab;isolation:isolate;
+ -webkit-user-select:none;-webkit-touch-callout:none;user-select:none;border-radius:50%;
+}
+.entity-rack:not([data-parts="1"]) .entity:first-of-type{--x:calc(-1 * var(--reach));--y:var(--side-y)}
+.entity-rack:not([data-parts="1"]) .entity:last-of-type{--x:var(--reach);--y:var(--side-y)}
+/* Flank the avatar with the guns and keep the single blade up top. */
+.entity-rack[data-card="duoCombo"] .entity[data-piece-index="1"]{--x:var(--reach);--y:var(--side-y)}
+.entity-rack[data-card="duoCombo"] .entity[data-piece-index="2"]{--x:0px;--y:var(--top-y)}
+.entity-rack[data-parts="4"] .entity[data-piece-index="1"]{--x:calc(var(--piece)*-.59)}
+.entity-rack[data-parts="4"] .entity[data-piece-index="2"]{--x:calc(var(--piece)*.59)}
+.entity-rack[data-parts="4"]{--top-y:calc(var(--side-y) - var(--piece)*1.07)}
+.entity>*{pointer-events:none}
+.entity::before{
+ content:"";position:absolute;inset:-3%;border-radius:50%;z-index:-1;
+ background:radial-gradient(circle at 48% 42%,#163e4dd9 48%,#042634aa 70%);
+ border:2px dashed #b9fbffad;box-shadow:0 2px 3px #07143366;
+}
+.entity .part-art{position:absolute;inset:-6% -3% 10%;filter:drop-shadow(0 3px 0 #06112db0);transition:transform .16s,opacity .16s,scale .14s}
+.entity.active .part-art{transition:opacity .16s,scale .14s}
+.entity-preview>span svg{transform:var(--turn,none);transform-origin:center}
+.entity .part-art svg,.entity-preview>span svg{display:block;width:100%;height:100%}
+.entity .part-text{
+ display:flex;align-items:center;justify-content:center;gap:1px;position:absolute;bottom:-7%;
+ padding:1px 6px;max-width:116%;min-width:52%;border-radius:20px;border:2px solid #0c1529;
+ line-height:1.16;background:#1c2b4d;box-shadow:0 2px #0611268a;white-space:nowrap;
+ color:#f8fbff;font-size:clamp(12px,1.2cqw,15px);
+}
+.part-text b{font-weight:950;overflow:hidden;text-overflow:ellipsis}
+.part-text svg{width:.95em;height:.95em;flex:none;stroke-width:4}
+.entity.assigned::before{border-style:solid;border-color:var(--dest)}
+.entity.assigned .part-text{background:var(--dest);color:#0a142b}
+.entity[aria-pressed=true]::before,.entity.active::before{
+ border:3px solid #fffac6;
+ background:radial-gradient(circle at 44% 33%,#fff9ad,#ffc327 65%,#fa7b11 80%);
+ box-shadow:0 0 0 2px #122039,0 3px 0 2px #132240,0 0 18px #ffe774b5;
+}
+.entity[aria-pressed=true]:not(.assigned) .part-text{background:#ffdb39;color:#0d1635}
+.entity.active::before{outline:2px solid white;outline-offset:4px}
+.entity.dragging .part-art{opacity:.38}
+.entity.dragging,.entity:not(:disabled):active{cursor:grabbing;scale:1;translate:0}
+.entity-preview{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none;touch-action:none}
+.entity-preview>span{position:absolute;width:clamp(54px,8vw,88px);aspect-ratio:1;transform:translate(-50%,-116%);filter:drop-shadow(0 3px #090e29b3) drop-shadow(0 0 7px var(--ray))}
+.entity-preview>svg{display:block;filter:drop-shadow(0 2px 1px #03082855)}
+.board .player:has(.drop-lit) .info{outline:3px solid white;box-shadow:0 0 22px var(--seat),0 3px #112340;outline-offset:2px}
+.board .player:has(.drop-lit) .char{filter:drop-shadow(0 0 9px var(--seat))}
+.player.self:has(.entity-rack) .who{top:auto;bottom:8%;left:-22%}
+.player.self:has(.entity-rack) .seat-social{left:96%;bottom:4px}
+@media(hover:hover){
+ .entity:not(:disabled):hover{scale:1}
+ .entity:not(.dragging):hover .part-art,.entity:not(.dragging):focus-visible .part-art{scale:1.08}
+}
+@container (max-width:560px){
+ .player.self:has(.entity-rack){--piece:clamp(46px,13.5cqw,60px)}
+ .entity .part-text{padding:1px 4px}
+}
+@container (max-height:345px){
+ .player.self:has(.entity-rack){--piece:44px}
+ .entity-rack{--reach:max(52px,calc(var(--size)*.53 + var(--piece)*.6));--side-y:0px}
+ .player.self:has(.entity-rack) .seat-social{left:calc(50% + 54px);bottom:-22px}
+ .player.self:has(.entity-rack) .states{top:86%}
+ .player.self:has(.entity-rack) .who{display:none}
+ .entity .part-text{padding:0 4px;bottom:-10%}
+ .entity-preview>span{width:42px}
+}

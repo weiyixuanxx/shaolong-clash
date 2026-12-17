@@ -1,0 +1,103 @@
+/* Players choose directly on the table. The tray holds only status and actions. */
+.game.target{--deck:calc(clamp(58px,8dvh,78px) + env(safe-area-inset-bottom,0px))}
+.game.academy.target{--deck:env(safe-area-inset-bottom,0px)}
+.tp-box,.tp-hint,.tp-box button{display:flex;align-items:center;justify-content:center}
+.tp-box{height:100%;gap:clamp(8px,1.6vw,22px);padding:0 10px env(safe-area-inset-bottom,0px);font-size:clamp(14px,1.4vw,18px);font-weight:800;line-height:1.3}
+.tp-hint{gap:7px;color:#e5f1ff}
+.tp-hint svg{flex:none;color:#ffdd62;width:1.23em;height:1.23em}
+.tp-hint.duck-danger{color:#ff9184;text-shadow:0 2px #560e1f}
+.tp-box button{padding:6px 14px;min-height:38px;gap:5px;border:2px solid #0d142b;background:linear-gradient(#fff393,#ffbf24);box-shadow:0 3px #0b1229,inset 0 2px #fff8;color:#17152a;border-radius:12px;font-size:clamp(14px,1.3vw,17px);font-weight:950;white-space:nowrap}
+.tp-box button svg{width:1.1em;height:1.1em}
+.tp-unlimited .auto-aim,.tp-box .aim-confirm[aria-pressed=true]{background:linear-gradient(#475f89,#233b65);color:#fcfcff;box-shadow:0 3px #0b1229,inset 0 2px #83a9e6}
+.player .public-card.breached{--base:#ff7973;--shine:#ffe0b6}
+@media(max-width:560px){
+ .tp-box{gap:6px;padding-inline:7px;font-size:13px}
+ .tp-hint{gap:4px;text-wrap:balance;text-align:center}
+ .tp-box button{padding:5px 8px;min-height:36px;gap:3px;font-size:14px}
+ .tp-unlimited.tp-action svg{display:none}
+}
+@media(max-width:360px){
+ .tp-box{font-size:12px;gap:4px}
+ .tp-box button{min-height:34px;padding-inline:5px;font-size:13px}
+ .tp-box svg{display:none}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .game.target{--deck:calc(45px + env(safe-area-inset-bottom,0px))}
+ .tp-box{font-size:13px}
+ .tp-box button{min-height:31px;padding-block:4px;font-size:13px}
+}
+
+.boom.bonus-pop{font-size:clamp(19px,3.2vw,51px);white-space:nowrap}
+.roundclock>span{white-space:nowrap}
+.game.target .roundclock:not(.hurry){box-shadow:inset 0 0 0 2px #80e6ff,0 3px #11162a}
+.game.rps header{visibility:hidden}
+.training .options .choose-time button{padding-inline:3px;min-width:42px}
+.training .options .choose-time{gap:6px}
+@media(max-width:720px){
+ .options .choose-time>div{flex:1;justify-content:flex-end}
+ .options .choose-time button,.training .options .choose-time button{min-width:0;white-space:nowrap;padding-inline:3px;flex:1;max-width:52px}
+ .options .choose-time b svg{display:none}
+ .options .choose-time b{width:5em}
+}
+@media(max-width:460px){
+ .roundclock small{font-size:11px;letter-spacing:-.3px}
+ .roundclock>span{align-items:center}
+ .game:not(.lobby) .roundclock{left:41%;gap:5px;padding-inline:5px}
+ .game:not(.lobby) header .tools,.game:not(.lobby) header .line{gap:3px}
+}
+@media(max-width:365px){
+ .game:not(.lobby) header .orb{width:27px;height:27px}
+ .game:not(.lobby) .roundclock{left:42%;font-size:12px;padding-inline:3px}
+ .game:not(.lobby) .roundclock b{font-size:14px;min-width:1.5em}
+ .roundclock small{font-size:10px}
+}
+
+/* The action button and chat controls are siblings so each takes its own taps. */
+.board .player{display:flex;align-items:center;text-align:center}
+.player-hit{position:absolute;inset:0;border-radius:18px;z-index:1}
+.player .char,.player .info,.player .states,.player .stamp,.player .amount,.public-card{pointer-events:none}
+/* Keep avatar taps above .player-hit, and the entire portrait below card labels. */
+.player .char{z-index:2}
+.player.self .char .seat-social,.player.self .char button,.player.self .char input{pointer-events:auto}
+.game.target .player .char{transform:none;filter:none}
+.board .player .info{border-color:var(--seat)}
+.player strong{color:var(--seat)}
+.player .who{background:var(--seat)}
+.player.aimable .aim{background:#16213c;color:var(--seat);border-color:var(--seat)}
+.player.target .aim{color:var(--ink);background:var(--seat)}
+.player.target .info{box-shadow:0 0 0 3px #fff,0 0 12px var(--seat)}
+.player .public-card{position:absolute;top:calc(var(--size) - 9px);transform:translateY(-88%) rotate(-3deg);z-index:3;display:flex;gap:3px;align-items:center;justify-content:center;min-width:65%;font-size:clamp(12px,1.35cqw,17px);font-weight:1000;color:#101427;background:linear-gradient(var(--shine),var(--base));padding:2px 7px;line-height:1.15;white-space:nowrap;border-radius:8px;border:2px solid #101427;box-shadow:inset 0 2px #ffffff77,0 2px #1014278c}
+.aim-lines{position:absolute;inset:0;pointer-events:none;z-index:1;width:100%;height:100%;overflow:visible}
+.aim-flow{animation:aim-travel .65s linear infinite}
+@keyframes aim-travel{to{stroke-dashoffset:-18}}
+@media(prefers-reduced-motion:reduce){.aim-flow{animation:none}}
+.centerstage:has(.mode-message){width:32%}
+.centerstage .mode-message{background:#142138eb;color:#fff4c6;font-size:clamp(12px,1.22cqw,17px);line-height:1.36;max-width:100%;padding:4px 10px;border-radius:10px;border:1px solid #ffd2479e;text-shadow:none;overflow-wrap:anywhere}
+.centerstage .mode-message.danger{color:white;border-color:#ff8f8f;background:#8e102a}
+.controls .hint{flex:1;min-width:0}
+.controls .hint span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@container (max-width:640px){
+ .centerstage .mode-message{padding:4px 5px;font-size:12px}
+ .centerstage:has(.mode-message)>span{display:none}
+ .centerstage:has(.mode-message){max-width:37%;width:37%}
+ .player .public-card{font-size:12px;top:calc(var(--size) - 5px);padding:1px 4px}
+ .player .public-card:has(svg){font-size:11px}
+}
+@container (max-height:340px){
+ .centerstage:has(.mode-message)>span{display:none}
+ .centerstage .mode-message{padding:3px 6px;line-height:1.2}
+ .player .public-card{font-size:12px;padding:1px 4px}
+}
+@container (max-height:255px){
+ .centerstage:has(.mode-message)>strong{display:none}
+ .player .public-card{top:calc(var(--size) - 2px)}
+ .game.target .player .aim,.game.target .player .chipbot{display:none}
+}
+@media(max-width:635px){
+ .controls:has(.drone-launch) .lock svg{display:none}
+ .controls:has(.drone-launch) .hint{font-size:12px}
+ .controls .hint:has(em) span{display:none}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .controls .hint span{-webkit-line-clamp:2}
+}

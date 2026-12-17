@@ -1,0 +1,38 @@
+name: 自动批准 PR
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+# This job runs in the base repository. Never check out, build or run PR files here.
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: auto-approve-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  approve:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: 批准当前提交，保留人工合并
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          endpoint="repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER"
+          state=$(gh api "$endpoint" --jq '[.state, .draft, .head.sha] | @tsv')
+          if [[ "$state" != $'open\tfalse\t'"$HEAD_SHA" ]]; then
+            echo "PR 已更新、关闭或退回草稿，跳过旧事件。"
+            exit 0
+          fi
+          gh api --method POST "$endpoint/reviews" \
+            -f event=APPROVE -f commit_id="$HEAD_SHA" \
+            -f body='已按项目设置自动批准。此标记不代表人工审查或测试通过，合并前请查看差异和检查结果。' \
+            --jq '.state' | grep -Fx APPROVED
